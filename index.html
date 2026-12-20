@@ -1,0 +1,295 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TradeGuard | Trade Responsibly</title>
+<style>
+:root {
+  --bg:#07111f;
+  --panel:#101e30;
+  --green:#19c78a;
+  --white:#f4f7fb;
+  --muted:#9aabc0;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--white);
+}
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 6%;
+  border-bottom:1px solid #203047;
+}
+.logo {font-size:23px;font-weight:800}
+.logo span {color:var(--green)}
+button {
+  background:var(--green);
+  color:#06151a;
+  border:0;
+  padding:11px 17px;
+  border-radius:8px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.hero {
+  text-align:center;
+  padding:75px 20px 55px;
+}
+.hero h1 {
+  font-size:clamp(34px,7vw,58px);
+  margin:0 0 18px;
+}
+.hero h1 span {color:var(--green)}
+.hero p {
+  color:var(--muted);
+  line-height:1.7;
+  max-width:570px;
+  margin:0 auto 25px;
+}
+section {padding:35px 6%}
+.section-title {text-align:center;margin-bottom:28px}
+.section-title p {color:var(--muted)}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:17px;
+}
+.card {
+  background:var(--panel);
+  padding:23px;
+  border:1px solid #203047;
+  border-radius:14px;
+}
+.card h3 {margin-top:8px}
+.card p {color:var(--muted);line-height:1.6}
+.icon {font-size:28px}
+.calculator {
+  max-width:540px;
+  margin:auto;
+  background:var(--panel);
+  border:1px solid #203047;
+  padding:25px;
+  border-radius:15px;
+}
+label {display:block;margin:15px 0 7px;color:var(--muted)}
+input {
+  width:100%;
+  padding:13px;
+  border-radius:8px;
+  border:1px solid #35465d;
+  background:#07111f;
+  color:white;
+  font-size:16px;
+}
+.result {
+  margin-top:20px;
+  padding:18px;
+  background:#0b3029;
+  border-radius:10px;
+  line-height:1.8;
+}
+footer {
+  text-align:center;
+  padding:35px 15px;
+  color:var(--muted);
+  border-top:1px solid #203047;
+  line-height:1.7;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🛡️ Trade<span>Guard</span></div>
+  <button onclick="toggleLanguage()" id="langBtn">हिन्दी</button>
+</header>
+
+<div class="hero">
+  <h1 id="headline">Trade Freely.<br><span>Trade Responsibly.</span></h1>
+  <p id="intro">We don't stop traders. We prepare them. Build discipline, understand risk and protect your capital.</p>
+  <button onclick="document.getElementById('tools').scrollIntoView({behavior:'smooth'})" id="explore">Explore Tools ↓</button>
+</div>
+
+<section>
+  <div class="section-title">
+    <h2 id="mission">Our Mission</h2>
+    <p id="missionText">Better decisions begin with better preparation.</p>
+  </div>
+  <div class="grid" id="tools">
+    <div class="card">
+      <div class="icon">🧮</div>
+      <h3 id="f1">Risk Calculator</h3>
+      <p id="d1">Calculate position size and understand your risk before entering a trade.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🛡️</div>
+      <h3 id="f2">Capital Protection</h3>
+      <p id="d2">Set daily loss limits and build better capital protection habits.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📒</div>
+      <h3 id="f3">Trading Journal</h3>
+      <p id="d3">Record trades, mistakes and performance to learn from your history.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🧠</div>
+      <h3 id="f4">Psychology Tracker</h3>
+      <p id="d4">Understand fear, greed and emotional trading decisions.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📚</div>
+      <h3 id="f5">Learning Hub</h3>
+      <p id="d5">Learn trading basics, risk management and disciplined strategies.</p>
+    </div>
+    <div class="card">
+      <div class="icon">⚖️</div>
+      <h3 id="f6">Loss Recovery Awareness</h3>
+      <p id="d6">Recognise revenge trading and avoid impulsive recovery decisions.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-title">
+    <h2 id="calcTitle">Risk Calculator</h2>
+    <p id="calcIntro">Know how much you could lose before placing a trade.</p>
+  </div>
+  <div class="calculator">
+    <label id="capitalLabel">Account Capital (₹)</label>
+    <input id="capital" type="number" placeholder="100000">
+    <label id="riskLabel">Risk Percentage (%)</label>
+    <input id="risk" type="number" value="1" step="0.1">
+    <label id="entryLabel">Entry Price (₹)</label>
+    <input id="entry" type="number" placeholder="500">
+    <label id="stopLabel">Stop Loss Price (₹)</label>
+    <input id="stop" type="number" placeholder="490">
+    <button onclick="calculate()" id="calculateBtn" style="width:100%;margin-top:20px">Calculate Risk</button>
+    <div class="result" id="result" aria-live="polite">
+      Your calculation will appear here.
+    </div>
+  </div>
+</section>
+
+<footer>
+  <strong>TradeGuard — Trade Freely. Trade Responsibly.</strong>
+  <p id="disclaimer">Educational purposes only. Trading involves risk. No guaranteed profits. Not financial advice.</p>
+  © 2026 TradeGuard
+</footer>
+
+<script>
+let hindi = false;
+
+function toggleLanguage() {
+  hindi = !hindi;
+  const words = {
+    en: {
+      lang:"हिन्दी",
+      headline:'Trade Freely.<br><span>Trade Responsibly.</span>',
+      intro:"We don't stop traders. We prepare them. Build discipline, understand risk and protect your capital.",
+      explore:"Explore Tools ↓",
+      mission:"Our Mission",
+      missionText:"Better decisions begin with better preparation.",
+      f:["Risk Calculator","Capital Protection","Trading Journal","Psychology Tracker","Learning Hub","Loss Recovery Awareness"],
+      d:[
+        "Calculate position size and understand your risk before entering a trade.",
+        "Set daily loss limits and build better capital protection habits.",
+        "Record trades, mistakes and performance to learn from your history.",
+        "Understand fear, greed and emotional trading decisions.",
+        "Learn trading basics, risk management and disciplined strategies.",
+        "Recognise revenge trading and avoid impulsive recovery decisions."
+      ],
+      calcTitle:"Risk Calculator",
+      calcIntro:"Know how much you could lose before placing a trade.",
+      capital:"Account Capital (₹)",risk:"Risk Percentage (%)",
+      entry:"Entry Price (₹)",stop:"Stop Loss Price (₹)",
+      calculate:"Calculate Risk",
+      initial:"Your calculation will appear here.",
+      disclaimer:"Educational purposes only. Trading involves risk. No guaranteed profits. Not financial advice.",
+      error:"Please enter valid positive values and a stop loss different from entry.",
+      output:"Maximum planned loss",
+      quantity:"Suggested quantity",
+      exposure:"Position value"
+    },
+    hi: {
+      lang:"English",
+      headline:'Azaadi se trade karein.<br><span>Zimmedari se trade karein.</span>',
+      intro:"Hum traders ko rokte nahi. Hum unhe taiyar karte hain. Discipline banayein, risk samjhein aur capital bachayein.",
+      explore:"Tools dekhein ↓",
+      mission:"Hamara Mission",
+      missionText:"Behtar taiyari se behtar decisions aate hain.",
+      f:["Risk Calculator","Capital Protection","Trading Journal","Psychology Tracker","Learning Hub","Loss Recovery Awareness"],
+      d:[
+        "Trade lene se pehle position size aur risk samjhein.",
+        "Daily loss limit set karein aur capital ki suraksha karein.",
+        "Trades, galtiyan aur performance record karein.",
+        "Dar, lalach aur emotional decisions ko samjhein.",
+        "Trading basics aur risk management seekhein.",
+        "Revenge trading ko pehchanein aur jaldbaazi se bachein."
+      ],
+      calcTitle:"Risk Calculator",
+      calcIntro:"Trade lene se pehle apna sambhavit nuksan jaanein.",
+      capital:"Account Capital (₹)",risk:"Risk Percentage (%)",
+      entry:"Entry Price (₹)",stop:"Stop Loss Price (₹)",
+      calculate:"Risk Calculate Karein",
+      initial:"Aapka result yahan dikhega.",
+      disclaimer:"Sirf educational purpose ke liye. Trading mein risk hota hai. Profit ki guarantee nahi. Financial advice nahi hai.",
+      error:"Kripya sahi positive values bharein aur entry aur stop loss alag rakhein.",
+      output:"Maximum planned loss",
+      quantity:"Suggested quantity",
+      exposure:"Position value"
+    }
+  };
+  const w = hindi ? words.hi : words.en;
+  document.getElementById("langBtn").textContent=w.lang;
+  ["headline","intro","explore","mission","missionText","calcTitle","calcIntro","capitalLabel","riskLabel","entryLabel","stopLabel","calculateBtn","disclaimer"].forEach((id,i)=>{
+    const keys=["headline","intro","explore","mission","missionText","calcTitle","calcIntro","capital","risk","entry","stop","calculate","disclaimer"];
+    const key=keys[i];
+    document.getElementById(id).innerHTML=w[key];
+  });
+  for(let i=1;i<=6;i++){
+    document.getElementById("f"+i).textContent=w.f[i-1];
+    document.getElementById("d"+i).textContent=w.d[i-1];
+  }
+  document.getElementById("result").textContent=w.initial;
+}
+
+function calculate(){
+  const capital=Number(document.getElementById("capital").value);
+  const risk=Number(document.getElementById("risk").value);
+  const entry=Number(document.getElementById("entry").value);
+  const stop=Number(document.getElementById("stop").value);
+  const result=document.getElementById("result");
+  const w = hindi ? {
+    error:"Kripya sahi positive values bharein aur entry aur stop loss alag rakhein.",
+    output:"Maximum planned loss",
+    quantity:"Suggested quantity",
+    exposure:"Position value"
+  } : {
+    error:"Please enter valid positive values and a stop loss different from entry.",
+    output:"Maximum planned loss",
+    quantity:"Suggested quantity",
+    exposure:"Position value"
+  };
+
+  if(![capital,risk,entry,stop].every(Number.isFinite) ||
+     capital<=0 || risk<=0 || risk>100 || entry<=0 || stop<=0 || entry===stop){
+    result.textContent=w.error;
+    return;
+  }
+  const loss=capital*risk/100;
+  const quantity=Math.floor(loss/Math.abs(entry-stop));
+  result.innerHTML=
+    "<strong>"+w.output+": ₹"+loss.toFixed(2)+"</strong><br>"+
+    w.quantity+": "+quantity+"<br>"+
+    w.exposure+": ₹"+(quantity*entry).toFixed(2);
+}
+</script>
+</body>
+</html>
